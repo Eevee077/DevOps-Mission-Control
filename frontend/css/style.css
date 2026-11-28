@@ -1,0 +1,222 @@
+
+/* Allgemeine Einstellungen */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #101827;
+    color: #e5eaf2;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+
+/* Kopfbereich */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #182538;
+    padding: 25px 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border: 1px solid #293b52;
+}
+
+.header h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #91a2b8;
+    font-size: 14px;
+}
+
+
+/* Systemstatus */
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    background-color: #94a3b8;
+}
+
+.status-indicator.online {
+    background-color: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+
+}
+
+.status-indicator.warning{
+    background-color: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+
+}
+
+.status-indicator.offline {
+    background-color: #ef4444;
+    box-shadow: #ef4444;
+}
+
+
+/* Dashboard-Layout */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+
+/* Monitoring-Karten */
+
+.monitor-card {
+    background-color: #182538;
+    border: 1px solid #293b52;
+    border-radius: 12px;
+    padding: 25px;
+    min-height: 180px;
+    transition: border-color 0.2s ease;
+}
+
+.monitor-card:hover {
+    border-color: #3988d6;
+}
+
+.monitor-card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.monitor-card p {
+    color: #91a2b8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+
+/* Statusanzeigen */
+
+.status-label {
+    display: inline-block;
+    background-color: #26364b;
+    color: #91a2b8;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+
+/* GitHub-Karte */
+
+.github-card {
+    grid-column: span 2;
+}
+
+
+/* Anpassung für kleinere Bildschirme */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .github-card {
+        grid-column: span 1;
+    }
+}
+
+.container-entry {
+    background-color: #202f43;
+    border: 1px solid #354a63;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 12px;
+
+}
+
+.container-entry p {
+    margin-bottom: 8px;
+    color: #cbd5e1;
+
+}
+
+.container-entry p:last-child {
+    margin-bottom: 0;
+}
+
+.workflow-entry {
+    background-color: #202f43;
+    border: 1px solid  #354a63;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 12px;
+
+}
+
+.workflow-entry h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.workflow-entry p {
+    margin-bottom: 8px;
+    color: #cbd5e1;
+}
+
+.workflow-entry a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 13px;
+
+}
+
+.workflow-entry a:hover {
+    text-decoration: underline;
+}
+
+.update-info {
+    color: #91a2b8;
+    font-size: 13px;
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    color: #f87171;
+    background-color: #3b2028;
+    border: 1px solid #7f303b;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 13px;
+}

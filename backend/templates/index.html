@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Mission Control</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')}}">
+    <script src="{{ url_for('static', filename='js/script.js')}}"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Devops Mission Control</h1>
+            <p>Zentrale Systemüberwachung</p>
+        </div>
+
+        <div class="system-status">
+            <span class="status-indicator" id="status-indicator"></span>
+            <span id="system-status-text">Systemübersicht</span>
+        </div>
+    </header>
+
+    <div class="update-info">
+        Letzte Aktualisierung: <span id="last-update">Noch nicht aktualisiert</span>
+    </div>
+
+    <main class="dashboard">
+
+        <section class="monitor-card">
+            <h2>Linux System</h2>
+            <p>Systeminformationen und Betriebszustand</p>
+            <div id="linux-data">
+                Daten werden geladen...
+            </div>
+        </section>
+
+        <section class="monitor-card">
+            <h2>Docker</h2>
+            <p>Status der laufenden Container</p>
+            <div id="docker-data">
+                Daten werden geladen...
+            </div>
+        </section>
+
+        <section class="monitor-card github-card">
+            <h2>GitHub Actions</h2>
+            <p>Build- und Deployment Workflows</p>
+            <div id="github-data">
+                Daten werden geladen...
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>
