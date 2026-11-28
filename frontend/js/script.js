@@ -2,16 +2,17 @@
 async function loadData(url) {
     try {
         const response = await fetch(url);
+        const result = await response.json();
 
         if (!response.ok) {
-            throw new Error("HTTP-Fehler: " + response.status);
+            throw new Error(
+                result.message || "HTTP-Fehler: " + response.status
+            );
         }
-
-        const data = await response.json();
 
         return {
             success: true,
-            data: data
+            data: result
         };
 
     } catch (error) {
@@ -28,8 +29,15 @@ async function loadData(url) {
 
 async function updateDashboard() {
 
-    // Linux-Daten laden
-    const linux = await loadData("/api/linux");
+    // Alle Monitoring-Daten parallel laden
+    const [linux, docker, github] = await Promise.all([
+        loadData("/api/linux"),
+        loadData("/api/docker"),
+        loadData("/api/github")
+    ]);
+
+
+    // Linux-Daten anzeigen
     const linuxContainer = document.getElementById("linux-data");
 
     if (!linux.success) {
@@ -45,8 +53,7 @@ async function updateDashboard() {
     }
 
 
-    // Docker-Daten laden
-    const docker = await loadData("/api/docker");
+    // Docker-Daten anzeigen
     const dockerContainer = document.getElementById("docker-data");
 
     if (!docker.success) {
@@ -65,8 +72,7 @@ async function updateDashboard() {
     }
 
 
-    // GitHub-Daten laden
-    const github = await loadData("/api/github");
+    // GitHub-Daten anzeigen
     const githubContainer = document.getElementById("github-data");
 
     if (!github.success) {
