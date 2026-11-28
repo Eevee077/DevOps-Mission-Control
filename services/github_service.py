@@ -13,7 +13,7 @@ def get_github_status():
 
     url = (
         f"https://api.github.com/repos/"
-        f"{GITHUB_OWNER}/{GITHUB_REPO}/actions/runs?per_page=10"
+        f"{GITHUB_OWNER}/{GITHUB_REPO}/actions/runs?per_page=3"
 
     )
 
