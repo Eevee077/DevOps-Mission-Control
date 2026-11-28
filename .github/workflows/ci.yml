@@ -1,0 +1,38 @@
+
+name: DevOps Mission Control CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  backend-check:
+    name: Backend prüfen
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.8'
+
+      - name: Abhängigkeiten installieren
+        run: |
+          python -m pip install --upgrade "pip<25"
+          pip install -r requirements.txt
+
+      - name: Python-Syntax überprüfen
+        run: |
+          python -m compileall -q backend services
+
+      - name: Backend-Import überprüfen
+        run: |
+          python -c "from backend.app import app; print('Backend erfolgreich geladen')"
